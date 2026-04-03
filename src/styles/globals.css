@@ -1,0 +1,296 @@
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700;900&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-display: 'Cinzel', serif;
+  --font-body: 'DM Sans', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  /* Dark luxury theme */
+  --background: 220 16% 6%;
+  --foreground: 40 20% 92%;
+  --card: 220 15% 9%;
+  --card-foreground: 40 20% 92%;
+  --primary: 42 70% 50%;
+  --primary-foreground: 220 16% 6%;
+  --secondary: 220 14% 14%;
+  --secondary-foreground: 40 20% 80%;
+  --muted: 220 14% 14%;
+  --muted-foreground: 220 10% 50%;
+  --accent: 42 70% 50%;
+  --accent-foreground: 220 16% 6%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 14% 16%;
+  --input: 220 14% 14%;
+  --ring: 42 70% 50%;
+  --radius: 0.75rem;
+  
+  /* Auction stage colors */
+  --gold: #C79A3B;
+  --gold-light: #E8B84B;
+  --gold-dim: rgba(199, 154, 59, 0.15);
+  --emerald-bid: #10B981;
+  --crimson: #DC2626;
+  --auction-bg: #080C12;
+  --glass-bg: rgba(255, 255, 255, 0.04);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-gold: rgba(199, 154, 59, 0.25);
+}
+
+* {
+  box-sizing: border-box;
+  padding: 0;
+  margin: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: hsl(var(--background));
+  color: hsl(var(--foreground));
+  font-family: var(--font-body);
+  min-height: 100vh;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+  height: 4px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(199, 154, 59, 0.3);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(199, 154, 59, 0.5);
+}
+
+/* Typography */
+.font-display {
+  font-family: var(--font-display);
+}
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Glass morphism components */
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-gold {
+  background: rgba(199, 154, 59, 0.06);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border-gold);
+}
+
+.glass-dark {
+  background: rgba(8, 12, 18, 0.85);
+  backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-border);
+}
+
+/* Glows */
+.glow-gold {
+  box-shadow: 0 0 20px rgba(199, 154, 59, 0.25), 0 0 60px rgba(199, 154, 59, 0.1);
+}
+
+.glow-green {
+  box-shadow: 0 0 20px rgba(16, 185, 129, 0.25), 0 0 60px rgba(16, 185, 129, 0.1);
+}
+
+.glow-red {
+  box-shadow: 0 0 20px rgba(220, 38, 38, 0.3), 0 0 60px rgba(220, 38, 38, 0.15);
+}
+
+/* Text gradients */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #C79A3B, #E8B84B, #C79A3B);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.text-silver-gradient {
+  background: linear-gradient(135deg, #9CA3AF, #E5E7EB, #9CA3AF);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Auction stage background */
+.auction-stage-bg {
+  background: 
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(199, 154, 59, 0.12) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 50% 120%, rgba(16, 185, 129, 0.06) 0%, transparent 70%),
+    linear-gradient(180deg, #0A0D14 0%, #060810 100%);
+}
+
+/* Stadium lights effect */
+.stadium-lights {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  background: 
+    radial-gradient(ellipse 50% 30% at 20% 0%, rgba(199, 154, 59, 0.08) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 30% at 80% 0%, rgba(199, 154, 59, 0.08) 0%, transparent 70%);
+}
+
+/* Bid pulse animation */
+@keyframes bidRipple {
+  0% { transform: scale(1); opacity: 1; }
+  100% { transform: scale(2.5); opacity: 0; }
+}
+
+.bid-ripple::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  border: 2px solid var(--gold);
+  animation: bidRipple 0.6s ease-out;
+}
+
+/* Sold banner */
+@keyframes soldBanner {
+  0% { transform: scale(0) rotate(-10deg); opacity: 0; }
+  60% { transform: scale(1.1) rotate(2deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+
+.sold-banner {
+  animation: soldBanner 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+/* Timer critical flash */
+@keyframes criticalFlash {
+  0%, 100% { color: #EF4444; text-shadow: 0 0 15px rgba(239, 68, 68, 0.8); }
+  50% { color: #FCA5A5; text-shadow: 0 0 30px rgba(239, 68, 68, 0.4); }
+}
+
+.timer-critical {
+  animation: criticalFlash 0.8s ease-in-out infinite;
+}
+
+/* Leading team pulse */
+@keyframes leadingPulse {
+  0%, 100% { box-shadow: 0 0 0 0 var(--team-color, rgba(199, 154, 59, 0.7)); }
+  50% { box-shadow: 0 0 0 12px transparent; }
+}
+
+.leading-team-card {
+  animation: leadingPulse 2s ease-in-out infinite;
+}
+
+/* Shimmer for loading */
+@keyframes shimmerSlide {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.shimmer-loading {
+  background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+  background-size: 200% 100%;
+  animation: shimmerSlide 1.5s ease-in-out infinite;
+}
+
+/* Shine border */
+@keyframes shineBorder {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.shine-border {
+  position: relative;
+}
+.shine-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(90deg, transparent, rgba(199, 154, 59, 0.6), transparent);
+  background-size: 200% 100%;
+  animation: shineBorder 3s ease infinite;
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  pointer-events: none;
+}
+
+/* Number counter animation */
+@keyframes numberFlip {
+  from { transform: translateY(-20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.number-flip {
+  animation: numberFlip 0.25s ease-out;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Input field reusable style */
+.input-field {
+  width: 100%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 0.75rem;
+  padding: 0.5rem 0.875rem;
+  color: rgba(255,255,255,0.85);
+  font-size: 0.875rem;
+  font-family: var(--font-body);
+  transition: border-color 0.15s, background 0.15s;
+}
+.input-field:focus {
+  outline: none;
+  border-color: rgba(199,154,59,0.4);
+  background: rgba(255,255,255,0.07);
+}
+.input-field option {
+  background: #0F1117;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Scrollable panel */
+.overflow-auto::-webkit-scrollbar {
+  width: 3px;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+/* Selection */
+::selection {
+  background: rgba(199, 154, 59, 0.3);
+  color: #fff;
+}
